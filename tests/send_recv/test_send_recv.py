@@ -129,6 +129,9 @@ class TestSendRecv:
 
     def test_send_listen_only(self, bus_config):
         """Check that sending on a listen-only bus fails (the device would drop the message)."""
+        msg = can.Message(arbitration_id=0x123, is_extended_id=False)
         with can.Bus(channel=1, listen_only=True, **bus_config) as bus:
             with pytest.raises(can.CanOperationError):
-                bus.send(can.Message(arbitration_id=0x123, is_extended_id=False))
+                bus.send(msg)
+            with pytest.raises(can.CanOperationError):
+                bus.send_periodic(msg, period=0.1)

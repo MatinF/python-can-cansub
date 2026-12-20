@@ -1147,6 +1147,9 @@ class CanSub(can.BusABC):
             modifier_callback: Optional[Callable[[can.Message], None]] = None,
     ) -> can.broadcastmanager.CyclicSendTaskABC:
 
+        if self.listen_only:
+            raise can.exceptions.CanOperationError("Cannot send in listen-only mode")
+
         messages = [msgs] if isinstance(msgs, can.Message) else msgs
         if self._can_protocol == can.CanProtocol.CAN_20 and any(m.is_fd for m in messages):
             raise can.exceptions.CanOperationError(
