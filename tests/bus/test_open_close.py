@@ -31,6 +31,10 @@ class TestOpenClose:
         with can.Bus(channel=1, listen_only=True, **bus_config) as bus:
             assert bus.listen_only is True
 
+            # The mode cannot be switched at runtime
+            with pytest.raises(NotImplementedError):
+                bus.listen_only = False
+
     def test_open_no_data_bitrate(self, bus_config):
         """Open a bus with no data bitrate, and check that it operates as (ISO) CAN 2.0."""
         classic_config = {key: value for key, value in bus_config.items() if key != "data_bitrate"}

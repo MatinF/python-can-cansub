@@ -988,6 +988,12 @@ class CanSub(can.BusABC):
         """
         return self._listen_only
 
+    @listen_only.setter
+    def listen_only(self, value: bool) -> None:
+        # Without this setter, assignment would raise AttributeError instead of the
+        # NotImplementedError that python-can specifies (the mode cannot be switched at runtime)
+        raise NotImplementedError("Switching the CANsub listen-only mode at runtime is not supported")
+
     @property
     def state(self) -> can.BusState:
         """
